@@ -25,3 +25,12 @@
   Referrer-Policy: strict-origin-when-cross-origin
   X-XSS-Protection: 1; mode=block
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+
+# Copias de la misma web en otras direcciones: que Google no las indexe y solo
+# cuente https://hotelbahiadecuba.com/ (la canónica). www debería además
+# redirigir con una Redirect Rule de Cloudflare; esto es la red de seguridad.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://www.hotelbahiadecuba.com/*
+  X-Robots-Tag: noindex

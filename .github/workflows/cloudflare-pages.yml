@@ -46,10 +46,15 @@ jobs:
         if: env.CLOUDFLARE_API_TOKEN == ''
         run: echo "::warning::Falta el secreto CLOUDFLARE_API_TOKEN; no se publica en Cloudflare Pages."
 
-      # Solo los archivos versionados: ni .git ni nada que no esté en el repo.
+      # Solo los archivos de la web, y solo los versionados. Ni README, ni docs,
+      # ni src, ni tools: Google los indexaría como páginas del hotel. Si se
+      # añade un archivo que la web necesita en la raíz, hay que sumarlo aquí.
       - name: Preparar la carpeta publicada
         if: env.CLOUDFLARE_API_TOKEN != ''
-        run: mkdir _site && git archive HEAD | tar -x -C _site
+        run: >
+          mkdir _site && git archive HEAD
+          index.html 404.html robots.txt sitemap.xml _headers assets
+          | tar -x -C _site
 
       - name: Publicar
         if: env.CLOUDFLARE_API_TOKEN != ''
