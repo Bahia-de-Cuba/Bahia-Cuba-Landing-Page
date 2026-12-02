@@ -2,7 +2,7 @@
   var WHATSAPP = "51908925065";
 
   /** Sistema de reservas. Es el único sitio donde se reserva de verdad. */
-  var URL_RESERVAS = "https://bahia-cuba-app.bahiadecuba.workers.dev/es/reservar";
+  var URL_RESERVAS = "https://reservas.hotelbahiadecuba.com/es/reservar";
 
   /* Lectura de tarifas desde la base del hotel.
      La clave es la publicable (sb_publishable_): viaja al navegador por

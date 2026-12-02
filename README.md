@@ -6,7 +6,7 @@ Playa Tuquillo, en Huarmey (Áncash, Perú).
 Es un sitio **estático**: se publica tal cual en GitHub Pages, Netlify, Vercel o
 cualquier hosting. No necesita servidor ni base de datos.
 
-En producción: <https://bahia-de-cuba.github.io/Bahia-Cuba-Landing-Page/>
+En producción: <https://hotelbahiadecuba.com/>
 
 ---
 
