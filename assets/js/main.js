@@ -440,6 +440,47 @@
       .catch(function () {
         /* Sin conexión con la base se quedan las tarifas publicadas en el HTML. */
       });
+
+    /* Precios por fechas (Navidad, feriados...) que pone recepción desde el
+       panel de la app. Se guardan en `data-especiales` de cada opción como
+       [[desde, hasta, precio], ...] —las dos fechas son noches incluidas— y el
+       cotizador suma noche a noche, igual que cobra la app. Si la consulta
+       falla, el cotizador sigue con la tarifa normal: es solo una estimación,
+       el importe de verdad lo fija la app al reservar. */
+    var hoyLima = new Date(Date.now() - 5 * 3600000).toISOString().slice(0, 10);
+    fetch(
+      SUPABASE_URL + "/rest/v1/tarifas_especiales?select=habitacion_tipo,fecha_desde,fecha_hasta,precio_noche" +
+        "&fecha_hasta=gte." + hoyLima + "&order=fecha_desde",
+      { headers: { apikey: SUPABASE_ANON, Authorization: "Bearer " + SUPABASE_ANON } }
+    )
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (filas) {
+        if (!Array.isArray(filas) || !filas.length) return;
+        var FECHA = /^\d{4}-\d{2}-\d{2}$/;
+        var porTipo = {};
+        filas.forEach(function (f) {
+          if (typeof f.habitacion_tipo !== "string" || !/^(individual|matrimonial|doble|triple|familiar)$/.test(f.habitacion_tipo)) return;
+          if (!FECHA.test(f.fecha_desde) || !FECHA.test(f.fecha_hasta) || f.fecha_hasta < f.fecha_desde) return;
+          var n = Number(f.precio_noche);
+          if (!Number.isFinite(n) || n <= 0) return;
+          var tipo = f.habitacion_tipo.charAt(0).toUpperCase() + f.habitacion_tipo.slice(1);
+          (porTipo[tipo] = porTipo[tipo] || []).push([f.fecha_desde, f.fecha_hasta, n]);
+        });
+        var cambio = false;
+        Object.keys(porTipo).forEach(function (tipo) {
+          var opt = select.querySelector('option[value="' + tipo + '"]');
+          if (!opt) return;
+          opt.dataset.especiales = JSON.stringify(porTipo[tipo]);
+          cambio = true;
+        });
+        if (cambio) select.dispatchEvent(new Event("change", { bubbles: true }));
+      })
+      .catch(function () {
+        /* Sin precios por fechas, el cotizador usa la tarifa normal. */
+      });
   })();
 
   /* ------------------------------------------------------------------
@@ -808,6 +849,53 @@
     }
 
     /**
+     * Precio de cada noche de la estadía (la de salida no cuenta). Las noches
+     * dentro de un precio por fechas (`data-especiales`, de 07-tarifas.js)
+     * pagan ese precio; el resto, la tarifa normal. Misma regla que
+     * `totalEstadia()` en la app de reservas, que es quien cobra.
+     */
+    function preciosPorNoche() {
+      var n = noches();
+      var base = precioNoche();
+      var opt = roomEl.options[roomEl.selectedIndex];
+      var especiales = [];
+      try {
+        especiales = JSON.parse((opt && opt.dataset.especiales) || "[]");
+      } catch (e) {
+        especiales = [];
+      }
+      var lista = [];
+      var dia = Date.parse(inEl.value + "T00:00:00Z");
+      for (var i = 0; i < n; i++) {
+        var hoy = new Date(dia + i * UN_DIA).toISOString().slice(0, 10);
+        var precio = base;
+        for (var j = 0; j < especiales.length; j++) {
+          if (especiales[j][0] <= hoy && hoy <= especiales[j][1]) {
+            precio = Number(especiales[j][2]);
+            break;
+          }
+        }
+        lista.push(precio);
+      }
+      return lista;
+    }
+
+    /** «2 noches × S/ 180 + 2 noches × S/ 250», en el orden en que aparecen. */
+    function detalle(lista) {
+      var grupos = [];
+      lista.forEach(function (p) {
+        var g = grupos.filter(function (x) { return x.precio === p; })[0];
+        if (g) g.noches++;
+        else grupos.push({ precio: p, noches: 1 });
+      });
+      return grupos
+        .map(function (g) {
+          return g.noches + (g.noches === 1 ? " noche" : " noches") + " × S/ " + g.precio;
+        })
+        .join(" + ");
+    }
+
+    /**
      * Aforo del tipo elegido.
      *
      * Manda `data-capacidad`, que lo pone 07-tarifas.js con lo que dice la
@@ -842,11 +930,10 @@
       }
 
       var n = noches();
-      var precio = precioNoche();
-      totalEl.textContent = (n * precio).toFixed(2);
-      detalleEl.textContent = n
-        ? n + (n === 1 ? " noche" : " noches") + " × S/ " + precio
-        : "Elige tus fechas para ver el total";
+      var lista = n ? preciosPorNoche() : [];
+      var total = lista.reduce(function (s, p) { return s + p; }, 0);
+      totalEl.textContent = (Math.round(total * 100) / 100).toFixed(2);
+      detalleEl.textContent = n ? detalle(lista) : "Elige tus fechas para ver el total";
 
       var cap = capacidad();
       var huespedes = parseInt(guestsEl.value, 10);

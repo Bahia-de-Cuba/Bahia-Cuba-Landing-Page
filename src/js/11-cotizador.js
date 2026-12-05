@@ -37,6 +37,53 @@
     }
 
     /**
+     * Precio de cada noche de la estadía (la de salida no cuenta). Las noches
+     * dentro de un precio por fechas (`data-especiales`, de 07-tarifas.js)
+     * pagan ese precio; el resto, la tarifa normal. Misma regla que
+     * `totalEstadia()` en la app de reservas, que es quien cobra.
+     */
+    function preciosPorNoche() {
+      var n = noches();
+      var base = precioNoche();
+      var opt = roomEl.options[roomEl.selectedIndex];
+      var especiales = [];
+      try {
+        especiales = JSON.parse((opt && opt.dataset.especiales) || "[]");
+      } catch (e) {
+        especiales = [];
+      }
+      var lista = [];
+      var dia = Date.parse(inEl.value + "T00:00:00Z");
+      for (var i = 0; i < n; i++) {
+        var hoy = new Date(dia + i * UN_DIA).toISOString().slice(0, 10);
+        var precio = base;
+        for (var j = 0; j < especiales.length; j++) {
+          if (especiales[j][0] <= hoy && hoy <= especiales[j][1]) {
+            precio = Number(especiales[j][2]);
+            break;
+          }
+        }
+        lista.push(precio);
+      }
+      return lista;
+    }
+
+    /** «2 noches × S/ 180 + 2 noches × S/ 250», en el orden en que aparecen. */
+    function detalle(lista) {
+      var grupos = [];
+      lista.forEach(function (p) {
+        var g = grupos.filter(function (x) { return x.precio === p; })[0];
+        if (g) g.noches++;
+        else grupos.push({ precio: p, noches: 1 });
+      });
+      return grupos
+        .map(function (g) {
+          return g.noches + (g.noches === 1 ? " noche" : " noches") + " × S/ " + g.precio;
+        })
+        .join(" + ");
+    }
+
+    /**
      * Aforo del tipo elegido.
      *
      * Manda `data-capacidad`, que lo pone 07-tarifas.js con lo que dice la
@@ -71,11 +118,10 @@
       }
 
       var n = noches();
-      var precio = precioNoche();
-      totalEl.textContent = (n * precio).toFixed(2);
-      detalleEl.textContent = n
-        ? n + (n === 1 ? " noche" : " noches") + " × S/ " + precio
-        : "Elige tus fechas para ver el total";
+      var lista = n ? preciosPorNoche() : [];
+      var total = lista.reduce(function (s, p) { return s + p; }, 0);
+      totalEl.textContent = (Math.round(total * 100) / 100).toFixed(2);
+      detalleEl.textContent = n ? detalle(lista) : "Elige tus fechas para ver el total";
 
       var cap = capacidad();
       var huespedes = parseInt(guestsEl.value, 10);

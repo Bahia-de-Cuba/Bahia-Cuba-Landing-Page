@@ -32,3 +32,20 @@ test('respeta capacidad del catálogo, céntimos y límite de fechas',()=>{
   recalcular();enviar();assert.equal(location.href,'');
   campos.cCheckin.value='2000-01-01';campos.cCheckout.value='2000-01-02';enviar();assert.equal(location.href,'');
 });
+test('suma noche a noche con precios por fechas, como la app de reservas',()=>{
+  const {campos,recalcular}=preparar();
+  campos.cRoom.options[0].dataset.precio='180';
+  campos.cRoom.options[0].dataset.especiales=JSON.stringify([['2060-12-24','2060-12-31',250]]);
+  campos.cCheckin.value='2060-12-22';campos.cCheckout.value='2060-12-26';recalcular();
+  assert.equal(campos.calcTotal.textContent,'860.00');
+  assert.equal(campos.calcDetalle.textContent,'2 noches × S/ 180 + 2 noches × S/ 250');
+  // La noche de salida no cuenta y al cruzar de año vuelve la tarifa normal
+  campos.cCheckin.value='2060-12-31';campos.cCheckout.value='2061-01-02';recalcular();
+  assert.equal(campos.calcTotal.textContent,'430.00');
+  campos.cCheckin.value='2060-12-23';campos.cCheckout.value='2060-12-24';recalcular();
+  assert.equal(campos.calcTotal.textContent,'180.00');
+  assert.equal(campos.calcDetalle.textContent,'1 noche × S/ 180');
+  // Un data-especiales roto no rompe el cálculo
+  campos.cRoom.options[0].dataset.especiales='{roto';recalcular();
+  assert.equal(campos.calcTotal.textContent,'180.00');
+});
