@@ -68,6 +68,11 @@
   w.SOL = { altura: altura, horas: horas, estado: estado, hoyLima: hoyLima, mediodiaLima: mediodiaLima };
   d.documentElement.classList.add("js");
   d.documentElement.dataset.hora = estado(new Date());
+
+  /* Temporada de Año Nuevo: la decoración (06b-paquete.css) se ve del 1 de
+     diciembre al 6 de enero, día de Tuquillo. Pasada la fecha se apaga sola. */
+  var dia = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10);
+  if (dia >= "2026-12-01" && dia <= "2027-01-06") d.documentElement.dataset.temporada = "ano-nuevo";
 })(window, document);
 </script>
 <script src="assets/js/main.js" defer></script>

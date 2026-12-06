@@ -83,3 +83,173 @@
   font-size: 0.9rem;
   color: var(--niebla);
 }
+
+
+/* ==========================================================================
+   Temporada de Año Nuevo
+   El script del <head> pone html[data-temporada="ano-nuevo"] del 1 dic. al
+   6 ene. Fuera de esas fechas (o sin JavaScript) nada de esto se ve.
+   ========================================================================== */
+html:not([data-temporada="ano-nuevo"]) .temporada { display: none !important; }
+
+/* ---------- Confeti en la portada ---------- */
+.festejo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.festejo__p {
+  position: absolute;
+  top: -6%;
+  left: var(--x);
+  width: calc(0.75rem * var(--s));
+  height: calc(0.75rem * var(--s));
+  border-radius: 50%;
+  opacity: 0.85;
+  rotate: var(--r);
+  animation: festejo-cae var(--t) linear var(--d) infinite;
+}
+.festejo__p--tira {
+  width: calc(0.45rem * var(--s));
+  height: calc(1.4rem * var(--s));
+  border-radius: 2px;
+}
+.festejo__p--a { background: var(--amarillo); }
+.festejo__p--b { background: #fff; }
+.festejo__p--c { background: #ffd34d; box-shadow: 0 0 6px rgb(255 211 77 / 0.7); }
+.festejo__p--d { background: var(--rojo-vivo, #ff4b3e); }
+/* Al atardecer el fondo es rojo: el confeti rojo no se vería */
+html[data-hora="atardecer"] .festejo__p--d { background: var(--noche); }
+/* De día el fondo es amarillo: el confeti amarillo tampoco */
+html[data-hora="dia"] .festejo__p--a,
+html[data-hora="dia"] .festejo__p--c { background: var(--rojo); box-shadow: none; }
+
+@keyframes festejo-cae {
+  0%   { transform: translate3d(0, 0, 0) rotate(0deg); }
+  50%  { transform: translate3d(1.5rem, 55vh, 0) rotate(240deg); }
+  100% { transform: translate3d(-1rem, 110vh, 0) rotate(480deg); }
+}
+/* Movimiento reducido: el confeti queda quieto, repartido por el cielo */
+@media (prefers-reduced-motion: reduce) {
+  .festejo__p {
+    animation: none;
+    top: var(--y);
+    opacity: 0.6;
+  }
+}
+
+/* ---------- Etiqueta "¡Feliz 2027!" sobre el título ---------- */
+.cartel__festejo {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 4px;
+  background: var(--amarillo);
+  color: var(--noche);
+  font-family: var(--font-rotulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  text-decoration: none;
+  rotate: -2deg;
+  box-shadow: 3px 3px 0 var(--noche);
+  transition: rotate 0.25s var(--ease-suave, ease), translate 0.25s var(--ease-suave, ease);
+}
+.cartel__festejo span {
+  font-weight: 700;
+  opacity: 0.8;
+}
+.cartel__festejo:hover { rotate: 0deg; translate: 0 -2px; }
+html[data-hora="dia"] .cartel__festejo { background: var(--noche); color: var(--amarillo); box-shadow: 3px 3px 0 #fff; }
+
+/* ---------- Enlace en el menú ---------- */
+.cabecera__festejo,
+.menu-movil__festejo { color: var(--amarillo) !important; }
+
+/* ---------- Estrellas doradas en la sección del paquete ---------- */
+#ano-nuevo { overflow: hidden; }
+#ano-nuevo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 25%, rgb(255 211 77 / 0.9) 0 1.2px, transparent 2px),
+    radial-gradient(circle at 65% 70%, rgb(255 255 255 / 0.6) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 40% 85%, rgb(255 211 77 / 0.6) 0 1.4px, transparent 2.2px);
+  background-size: 160px 140px, 230px 190px, 310px 250px;
+  mask-image: linear-gradient(to bottom, transparent 5%, #000 30%, #000 70%, transparent 100%);
+  pointer-events: none;
+}
+#ano-nuevo .contenedor { position: relative; z-index: 1; }
+
+
+/* ---------- Navidad y Año Nuevo: gorro y guirnalda (solo en temporada) ---------- */
+:root { --gorro: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 100'><path d='M14 74C20 40 44 12 78 10c18-1 28 12 28 30-6-9-14-12-21-8-10 6-13 22-11 44z' fill='%23d61f1b'/><path d='M74 76c-2-22 1-38 11-44 7-4 15-1 21 8 0-6-2-12-5-16-8-4-18-2-25 6-9 11-10 28-8 46z' fill='%23a3120f'/><rect x='4' y='68' width='84' height='22' rx='11' fill='%23fff'/><rect x='4' y='80' width='84' height='10' rx='5' fill='%23e8e4dc'/><circle cx='106' cy='42' r='12' fill='%23fff'/><circle cx='109' cy='46' r='6' fill='%23e8e4dc'/></svg>"); }
+
+/* Gorro sobre el logo de la cabecera */
+html[data-temporada="ano-nuevo"] .cabecera__marca { position: relative; }
+html[data-temporada="ano-nuevo"] .cabecera__marca::before {
+  content: "";
+  position: absolute;
+  left: -0.55rem;
+  top: -0.95rem;
+  width: 2.3rem;
+  height: 1.95rem;
+  background: var(--gorro) center / contain no-repeat;
+  rotate: -22deg;
+  pointer-events: none;
+  filter: drop-shadow(1px 2px 0 rgb(0 0 0 / 0.35));
+}
+
+/* Gorro sobre la H de "Hotel", en el título de la portada */
+html[data-temporada="ano-nuevo"] .cartel__titulo .linea--1 { position: relative; }
+html[data-temporada="ano-nuevo"] .cartel__titulo .linea--1::before {
+  content: "";
+  position: absolute;
+  left: -0.26em;
+  top: -0.56em;
+  width: 1.15em;
+  height: 0.96em;
+  background: var(--gorro) center / contain no-repeat;
+  rotate: -18deg;
+  pointer-events: none;
+  filter: drop-shadow(0.03em 0.04em 0 rgb(0 0 0 / 0.3));
+}
+/* La etiqueta "¡Feliz 2027!" deja sitio al gorro */
+html[data-temporada="ano-nuevo"] .cartel__festejo { margin-bottom: 2.2rem; }
+
+/* Guirnalda de luces colgada bajo la cabecera, con parpadeo alterno */
+.guirnalda {
+  position: absolute;
+  top: var(--alto-cabecera);
+  left: 0;
+  right: 0;
+  z-index: 3;
+  height: 34px;
+  pointer-events: none;
+}
+.guirnalda::before,
+.guirnalda::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: 120px 34px;
+}
+.guirnalda::before { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='34'><path d='M0 8Q30 22 60 8T120 8' fill='none' stroke='%231b2333' stroke-width='2'/><rect x='12.5' y='12' width='5' height='4' rx='1' fill='%232a2f3a'/><ellipse cx='15' cy='22' rx='4.5' ry='7' fill='%23ff3b30'/><ellipse cx='13.5' cy='19.5' rx='1.3' ry='2.4' fill='%23fff' opacity='.7'/><rect x='72.5' y='12' width='5' height='4' rx='1' fill='%232a2f3a'/><ellipse cx='75' cy='22' rx='4.5' ry='7' fill='%23ffffff'/><ellipse cx='73.5' cy='19.5' rx='1.3' ry='2.4' fill='%23fff' opacity='.7'/></svg>"); animation: guirnalda 1.6s steps(1) infinite; }
+.guirnalda::after  { background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='34'><rect x='42.5' y='12' width='5' height='4' rx='1' fill='%232a2f3a'/><ellipse cx='45' cy='22' rx='4.5' ry='7' fill='%23ffc400'/><ellipse cx='43.5' cy='19.5' rx='1.3' ry='2.4' fill='%23fff' opacity='.7'/><rect x='102.5' y='12' width='5' height='4' rx='1' fill='%232a2f3a'/><ellipse cx='105' cy='22' rx='4.5' ry='7' fill='%238b6cff'/><ellipse cx='103.5' cy='19.5' rx='1.3' ry='2.4' fill='%23fff' opacity='.7'/></svg>"); animation: guirnalda 1.6s steps(1) -0.8s infinite; }
+@keyframes guirnalda {
+  0%   { opacity: 1; }
+  50%  { opacity: 0.35; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guirnalda::before, .guirnalda::after { animation: none; }
+}
