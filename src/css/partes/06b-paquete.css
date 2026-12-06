@@ -209,22 +209,20 @@ html[data-temporada="ano-nuevo"] .cabecera__marca::before {
   filter: drop-shadow(1px 2px 0 rgb(0 0 0 / 0.35));
 }
 
-/* Gorro sobre la H de "Hotel", en el título de la portada */
-html[data-temporada="ano-nuevo"] .cartel__titulo .linea--1 { position: relative; }
-html[data-temporada="ano-nuevo"] .cartel__titulo .linea--1::before {
+/* Gorro sobre la última A de "Bahía", en el título de la portada */
+html[data-temporada="ano-nuevo"] .cartel__titulo .linea--2 { position: relative; width: fit-content; }
+html[data-temporada="ano-nuevo"] .cartel__titulo .linea--2::after {
   content: "";
   position: absolute;
-  left: -0.26em;
-  top: -0.56em;
-  width: 1.15em;
-  height: 0.96em;
+  right: -0.065em;
+  top: -0.16em;
+  width: 0.34em;
+  height: 0.29em;
   background: var(--gorro) center / contain no-repeat;
-  rotate: -18deg;
+  rotate: 20deg;
   pointer-events: none;
-  filter: drop-shadow(0.03em 0.04em 0 rgb(0 0 0 / 0.3));
+  filter: drop-shadow(0.02em 0.03em 0 rgb(0 0 0 / 0.3));
 }
-/* La etiqueta "¡Feliz 2027!" deja sitio al gorro */
-html[data-temporada="ano-nuevo"] .cartel__festejo { margin-bottom: 2.2rem; }
 
 /* Guirnalda de luces colgada bajo la cabecera, con parpadeo alterno */
 .guirnalda {
