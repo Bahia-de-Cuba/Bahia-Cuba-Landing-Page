@@ -1,0 +1,85 @@
+/* --------------------------------------------------------------------------
+   6b. PAQUETE AÑO NUEVO (temporal: se oculta tras la salida del paquete)
+   -------------------------------------------------------------------------- */
+#ano-nuevo { --antes: var(--morado); }
+/* Con el paquete a la vista, la transición de Habitaciones parte del azul noche */
+#ano-nuevo:not([hidden]) ~ #habitaciones { --antes: var(--noche); }
+
+.paquete {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+@media (min-width: 900px) {
+  .paquete { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; }
+}
+
+.paquete__fechas {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  font-family: var(--font-rotulo);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--amarillo);
+}
+
+.paquete__incluye {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.paquete__incluye li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.paquete__incluye .icon { color: var(--amarillo); }
+
+.paquete__precios {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 3px solid var(--amarillo);
+}
+.paquete__precios li {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid rgb(255 255 255 / 0.15);
+}
+.paquete__hab {
+  font-family: var(--font-rotulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 1.375rem;
+  text-transform: uppercase;
+}
+.paquete__precio {
+  font-family: var(--font-rotulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 1.625rem;
+  color: var(--amarillo);
+  font-variant-numeric: tabular-nums;
+}
+.paquete__precios .paquete__nota {
+  display: block;
+  border-bottom: 0;
+  font-size: 0.9rem;
+  color: var(--niebla);
+}

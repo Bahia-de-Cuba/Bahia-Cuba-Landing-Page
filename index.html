@@ -44,7 +44,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
 <!-- Hoja de estilos compilada (Tailwind + estilos propios). Fuente en src/css/ -->
-<link rel="stylesheet" href="assets/css/styles.css?v=f4f386bc">
+<link rel="stylesheet" href="assets/css/styles.css?v=02e4824d">
 
 <!-- Tipografías alojadas en el propio sitio: sin peticiones a terceros -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anybody-latin.woff2" crossorigin>
@@ -115,7 +115,7 @@
   d.documentElement.dataset.hora = estado(new Date());
 })(window, document);
 </script>
-<script src="assets/js/main.js?v=36408677" defer></script>
+<script src="assets/js/main.js?v=5c782cea" defer></script>
 
 <!-- Nombre del sitio que Google muestra encima del resultado (en vez del dominio) -->
 <script type="application/ld+json">
@@ -336,6 +336,58 @@
     <li><svg class="icon" aria-hidden="true"><use href="#i-waves"/></svg> La piscina del Pacífico</li>
   </ul>
 </div>
+
+<!-- ============================ PAQUETE AÑO NUEVO ============================ -->
+<!-- Se oculta solo después de la salida del paquete (src/js/16-paquete.js). Las
+     fechas y precios tienen que coincidir con el paquete y las tarifas por
+     fechas del panel de reservas. -->
+<section class="seccion seccion--noche" id="ano-nuevo" aria-labelledby="titulo-ano-nuevo" data-visible-hasta="2027-01-03">
+  <div class="contenedor paquete">
+    <div class="paquete__texto">
+      <p class="paquete__fechas"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg> Jueves 31 dic. → domingo 3 ene.</p>
+      <h2 class="rotulo-seccion rotulo-seccion--noche" id="titulo-ano-nuevo">
+        <span class="linea" style="--fit:21.5">Paquete</span>
+        <span class="linea linea--amarillo" style="--fit:15.4">Año Nuevo</span>
+      </h2>
+      <p class="parrafo parrafo--noche">Recibe el 2027 a 200 m del mar: <strong>4 días y 3 noches</strong>, del 31 de diciembre al 3 de enero. En esas fechas solo se reserva el paquete completo.</p>
+      <ul class="paquete__incluye" aria-label="El paquete incluye">
+        <li><svg class="icon" aria-hidden="true"><use href="#i-sunrise"/></svg> Desayuno</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-parking"/></svg> Estacionamiento</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg> Copa de espumante</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg> Cotillón</li>
+      </ul>
+    </div>
+
+    <ul class="paquete__precios" aria-label="Precio del paquete por habitación">
+      <li>
+        <span class="paquete__hab">Individual</span>
+        <span class="paquete__precio">S/ 450</span>
+        <a class="boton boton--amarillo boton--chico" href="https://reservas.hotelbahiadecuba.com/es/reservar?tipo=individual&amp;checkin=2026-12-31&amp;checkout=2027-01-03">Reservar<span class="sr"> el paquete en Individual</span></a>
+      </li>
+      <li>
+        <span class="paquete__hab">Matrimonial</span>
+        <span class="paquete__precio">S/ 600</span>
+        <a class="boton boton--amarillo boton--chico" href="https://reservas.hotelbahiadecuba.com/es/reservar?tipo=matrimonial&amp;checkin=2026-12-31&amp;checkout=2027-01-03">Reservar<span class="sr"> el paquete en Matrimonial</span></a>
+      </li>
+      <li>
+        <span class="paquete__hab">Doble</span>
+        <span class="paquete__precio">S/ 750</span>
+        <a class="boton boton--amarillo boton--chico" href="https://reservas.hotelbahiadecuba.com/es/reservar?tipo=doble&amp;checkin=2026-12-31&amp;checkout=2027-01-03">Reservar<span class="sr"> el paquete en Doble</span></a>
+      </li>
+      <li>
+        <span class="paquete__hab">Triple</span>
+        <span class="paquete__precio">S/ 900</span>
+        <a class="boton boton--amarillo boton--chico" href="https://reservas.hotelbahiadecuba.com/es/reservar?tipo=triple&amp;checkin=2026-12-31&amp;checkout=2027-01-03">Reservar<span class="sr"> el paquete en Triple</span></a>
+      </li>
+      <li>
+        <span class="paquete__hab">Familiar</span>
+        <span class="paquete__precio">S/ 1200</span>
+        <a class="boton boton--amarillo boton--chico" href="https://reservas.hotelbahiadecuba.com/es/reservar?tipo=familiar&amp;checkin=2026-12-31&amp;checkout=2027-01-03">Reservar<span class="sr"> el paquete en Familiar</span></a>
+      </li>
+      <li class="paquete__nota">Precio total por habitación, 3 noches. Pagas el 50% al reservar y el resto al llegar.</li>
+    </ul>
+  </div>
+</section>
 
 <!-- ============================ HABITACIONES ============================ -->
 <section class="seccion seccion--cal" id="habitaciones" aria-labelledby="titulo-habitaciones">
