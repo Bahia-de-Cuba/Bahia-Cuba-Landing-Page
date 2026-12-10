@@ -44,7 +44,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
 <!-- Hoja de estilos compilada (Tailwind + estilos propios). Fuente en src/css/ -->
-<link rel="stylesheet" href="assets/css/styles.css?v=79547b94">
+<link rel="stylesheet" href="assets/css/styles.css?v=77d85f44">
 
 <!-- Tipografías alojadas en el propio sitio: sin peticiones a terceros -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anybody-latin.woff2" crossorigin>
@@ -120,7 +120,7 @@
   if (dia >= "2026-12-01" && dia <= "2027-01-06") d.documentElement.dataset.temporada = "ano-nuevo";
 })(window, document);
 </script>
-<script src="assets/js/main.js?v=5c782cea" defer></script>
+<script src="assets/js/main.js?v=3c9e7553" defer></script>
 
 <!-- Nombre del sitio que Google muestra encima del resultado (en vez del dominio) -->
 <script type="application/ld+json">
@@ -820,7 +820,7 @@
       </h2>
       <p class="parrafo parrafo--rojo">Calcula tu estadía y termina la reserva en nuestro sistema. Pagas el 50% para asegurarla y el resto al llegar, en efectivo o por transferencia.</p>
       <ul class="reserva__pasos">
-        <li><span>1</span> Eliges fechas y habitación aquí.</li>
+        <li><span>1</span> Eliges fechas y habitaciones aquí (hasta 4 en una reserva).</li>
         <li><span>2</span> Confirmas la disponibilidad real en el siguiente paso.</li>
         <li><span>3</span> Pagas el 50% y listo.</li>
       </ul>
@@ -836,27 +836,34 @@
           <span>Salida</span>
           <input type="date" id="cCheckout" name="checkout" required>
         </label>
-        <label class="campo campo--ancho">
-          <span>Habitación</span>
-          <select id="cRoom" name="room">
-            <option value="Individual" data-precio="180">Individual — 1 cama de 1.5 plazas</option>
-            <option value="Matrimonial" data-precio="220" selected>Matrimonial — 1 cama de 2 plazas</option>
-            <option value="Doble" data-precio="280">Doble — cama de 2 plazas + camarote</option>
-            <option value="Triple" data-precio="310">Triple — 3 camas individuales</option>
-            <option value="Familiar" data-precio="350">Familiar — 2 camarotes</option>
-          </select>
-        </label>
-        <label class="campo">
-          <span>Huéspedes</span>
-          <select id="cGuests" name="guests">
-            <option value="1">1 persona</option>
-            <option value="2" selected>2 personas</option>
-            <option value="3">3 personas</option>
-            <option value="4">4 personas</option>
-            <option value="5">5 personas</option>
-            <option value="6">6 personas</option>
-          </select>
-        </label>
+        <div class="boleto__fila campo--ancho">
+          <label class="campo">
+            <span>Habitación</span>
+            <select id="cRoom" name="room">
+              <option value="Individual" data-precio="180">Individual — 1 cama de 1.5 plazas</option>
+              <option value="Matrimonial" data-precio="220" selected>Matrimonial — 1 cama de 2 plazas</option>
+              <option value="Doble" data-precio="280">Doble — cama de 2 plazas + camarote</option>
+              <option value="Triple" data-precio="310">Triple — 3 camas individuales</option>
+              <option value="Familiar" data-precio="350">Familiar — 2 camarotes</option>
+            </select>
+          </label>
+          <label class="campo">
+            <span>Huéspedes</span>
+            <select id="cGuests" name="guests">
+              <option value="1">1 persona</option>
+              <option value="2" selected>2 personas</option>
+              <option value="3">3 personas</option>
+              <option value="4">4 personas</option>
+              <option value="5">5 personas</option>
+              <option value="6">6 personas</option>
+            </select>
+          </label>
+        </div>
+        <!-- Habitaciones 2, 3 y 4: las añade 11-cotizador.js -->
+        <div id="cExtras" class="boleto__extras campo--ancho" aria-live="polite"></div>
+        <button type="button" id="cAgregar" class="boleto__agregar campo--ancho">
+          <span aria-hidden="true">+</span> Agregar otra habitación
+        </button>
       </div>
 
       <p id="calcAviso" class="boleto__aviso" role="status" hidden></p>

@@ -129,6 +129,87 @@
 .boleto__campos .campo--ancho {
   grid-column: 1 / -1;
 }
+
+/* Una habitación: tipo a la izquierda, huéspedes a la derecha. Las filas
+   extra (11-cotizador.js) llevan encima «Habitación 2 · Quitar». */
+.boleto__fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7.5rem, 9rem);
+  gap: 1rem;
+}
+.boleto__fila > * { min-width: 0; }
+/* En el móvil el tipo no cabe junto a los huéspedes: va a lo ancho. */
+@media (max-width: 30rem) {
+  .boleto__fila { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .boleto__fila > label:first-of-type { grid-column: 1 / -1; }
+}
+.boleto__extras {
+  display: grid;
+  gap: 1rem;
+}
+.boleto__extras:empty { display: none; }
+.boleto__fila--extra {
+  padding-top: 1rem;
+  border-top: 2px dashed rgb(16 22 43 / 0.35);
+}
+.boleto__fila-cabeza {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-rotulo);
+  font-weight: 900;
+  font-stretch: 70%;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.boleto__quitar {
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  background: none;
+  border: 0;
+  color: var(--rojo-texto);
+  font: inherit;
+  font-family: var(--font-texto, inherit);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-stretch: 100%;
+  text-transform: none;
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.boleto__agregar {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding: 0.65rem 1rem;
+  background: transparent;
+  border: 2px dashed currentColor;
+  border-radius: 4px;
+  color: var(--tinta);
+  font-family: var(--font-rotulo);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 0.9375rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.boleto__agregar span { font-size: 1.25rem; line-height: 1; }
+.boleto__agregar:hover { background: rgb(16 22 43 / 0.06); border-style: solid; }
+.boleto__agregar:focus-visible {
+  outline: none;
+  border-color: var(--rojo-boton);
+  box-shadow: 0 0 0 4px rgb(214 31 27 / 0.22);
+}
+.boleto__agregar[hidden] { display: none; }
 .boleto__aviso {
   margin: 0;
   padding: 0.75rem 1rem;
