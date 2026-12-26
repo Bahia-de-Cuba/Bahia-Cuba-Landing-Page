@@ -44,7 +44,7 @@
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 
 <!-- Hoja de estilos compilada (Tailwind + estilos propios). Fuente en src/css/ -->
-<link rel="stylesheet" href="assets/css/styles.css?v=77d85f44">
+<link rel="stylesheet" href="assets/css/styles.css?v=305bbdd4">
 
 <!-- Tipografías alojadas en el propio sitio: sin peticiones a terceros -->
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/anybody-latin.woff2" crossorigin>
@@ -120,7 +120,7 @@
   if (dia >= "2026-12-01" && dia <= "2027-01-06") d.documentElement.dataset.temporada = "ano-nuevo";
 })(window, document);
 </script>
-<script src="assets/js/main.js?v=3c9e7553" defer></script>
+<script src="assets/js/main.js?v=191aaa78" defer></script>
 
 <!-- Nombre del sitio que Google muestra encima del resultado (en vez del dominio) -->
 <script type="application/ld+json">
@@ -237,6 +237,7 @@
       <a href="#atardecer">Atardecer</a>
       <a href="#rooftop">Varadero 319</a>
       <a href="#ruta">Cómo llegar</a>
+      <a href="#opiniones">Reseñas</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
 
@@ -265,7 +266,8 @@
     <a href="#rooftop" style="--i:2">Varadero 319</a>
     <a href="#energia" style="--i:3">Sol y viento</a>
     <a href="#ruta" style="--i:4">Cómo llegar</a>
-    <a href="#preguntas" style="--i:5">Preguntas</a>
+    <a href="#opiniones" style="--i:5">Reseñas</a>
+    <a href="#preguntas" style="--i:6">Preguntas</a>
   </nav>
   <div class="menu-movil__acciones">
     <a href="#reservar" class="boton boton--rojo boton--ancho">Reservar</a>
@@ -807,6 +809,85 @@
       <li class="muro__foto muro__foto--e"><img src="assets/img/huesped-5.webp" width="674" height="900" loading="lazy" decoding="async" alt="Amigos de visita en el hotel"></li>
       <li class="muro__foto muro__foto--f"><img src="assets/img/huesped-6.webp" width="760" height="572" loading="lazy" decoding="async" alt="Grupo de amigas listas para el viaje"></li>
     </ul>
+  </div>
+</section>
+
+<!-- ============================ OPINIONES DE GOOGLE ============================
+     Nota y total puestos a mano; al cambiar la nota, cambiar --llenas (nota / 5). -->
+<section class="seccion seccion--amarillo" id="opiniones" aria-labelledby="titulo-opiniones">
+  <div class="contenedor">
+    <div class="opiniones__cabeza">
+      <h2 class="rotulo-seccion" id="titulo-opiniones">
+        <span class="linea" style="--fit:23.0">Lo que dicen</span>
+        <span class="linea linea--rojo" style="--fit:19.5">los huéspedes</span>
+      </h2>
+      <div class="opiniones__nota">
+        <p class="opiniones__numero">4.7</p>
+        <div>
+          <span class="opiniones__estrellas" style="--llenas:94%" role="img" aria-label="4.7 de 5 estrellas"></span>
+          <p class="opiniones__total">Casi 50 reseñas en Google Maps</p>
+          <a class="enlace-cartel" href="https://maps.app.goo.gl/VjK2jiX3JxyvwxtC9" target="_blank" rel="noopener">Ver todas en Google</a>
+        </div>
+      </div>
+    </div>
+
+    <ul class="opiniones__lista">
+      <li class="opinion">
+        <img class="opinion__foto" src="assets/img/fachada-sm.webp" width="660" height="730" loading="lazy" decoding="async" alt="Fachada del Hotel Bahía de Cuba">
+        <blockquote class="opinion__texto">
+          <p>Muy buena opción para hospedarse pues esta muy cerca de las playas hermosas que puedes encontrar, es muy limpio, ordenado, perfecto para descansar después de un día intenso en la playa y para mejorar todo lo dicho la atención es muy buena.</p>
+        </blockquote>
+        <div class="opinion__autor">
+          <img class="opinion__avatar" src="assets/img/opinion-saly.webp" width="80" height="80" loading="lazy" decoding="async" alt="">
+          <div>
+            <p class="opinion__nombre">Saly Oscanoa</p>
+            <span class="opiniones__estrellas opinion__estrellas" style="--llenas:100%" role="img" aria-label="5 de 5 estrellas"></span>
+            <p class="opinion__fuente">Reseña de Google, 2026</p>
+          </div>
+        </div>
+      </li>
+      <li class="opinion">
+        <img class="opinion__foto" src="assets/img/opinion-allison.webp" width="746" height="560" loading="lazy" decoding="async" alt="Desayuno en la terraza del hotel, foto de Allison GM">
+        <blockquote class="opinion__texto">
+          <p>Si estás leyendo esta reseña, te digo que no lo dudes y reserva ya, no te arrepentirás!</p>
+          <p>Es un hospedaje muy completo en todo sentido y realmente cumple con su misión, relajarte y desconectarte de todo lo que te cause estrés. Desde el dueño y todas las personas que atienden en el lugar, solo te hacen sentir como en casa (hasta mejor jiji) siempre atentos incluso desde antes de la llegada y al retirarte te preguntan si todo bien con el viaje de retorno. No cuento más porque tienen que vivirlo y además que no terminaría de describir lo bien que la pasamos.</p>
+          <p>Elvis, avísale a Marco que volveremos pronto! 🙌 🤙 ✌️</p>
+        </blockquote>
+        <div class="opinion__autor">
+          <span class="opinion__avatar" aria-hidden="true">A</span>
+          <div>
+            <p class="opinion__nombre">Allison GM</p>
+            <span class="opiniones__estrellas opinion__estrellas" style="--llenas:100%" role="img" aria-label="5 de 5 estrellas"></span>
+            <p class="opinion__fuente">Reseña de Google, 2024</p>
+          </div>
+        </div>
+      </li>
+      <li class="opinion">
+        <img class="opinion__foto" src="assets/img/opinion-yei.webp" width="787" height="590" loading="lazy" decoding="async" alt="Huéspedes desayunando en el patio del hotel, foto de Yei QC">
+        <blockquote class="opinion__texto">
+          <p>Satisfecha con la atención del "Hotel Bahía de Cuba". Fui con una grupo de amigas y la atención del Sr Elvis fue la mejor durante nuestra estadía, siempre muy atento y amable con los huéspedes, te hacen sentir como en casa. El Hotel se encuentra muy cerca de la playa Tuquillo y Pocitas. (...) el lugar es ideal para desconectarse de todo, disfrutar con los amigos y de sus paradisíacas playas. En la Zona de bar la atención tbm muy recomendada, cuenta con juegos para adultos y es un hotel que admiten mascotas... Recomendadisimo 🌟 🌟 🌟 🌟 🌟</p>
+        </blockquote>
+        <div class="opinion__autor">
+          <span class="opinion__avatar" aria-hidden="true">Y</span>
+          <div>
+            <p class="opinion__nombre">Yei QC</p>
+            <span class="opiniones__estrellas opinion__estrellas" style="--llenas:100%" role="img" aria-label="5 de 5 estrellas"></span>
+            <p class="opinion__fuente">Reseña de Google, 2023</p>
+          </div>
+        </div>
+      </li>
+    </ul>
+
+    <div class="opinar">
+      <div>
+        <h3 class="opinar__titulo">¿Ya te hospedaste aquí?</h3>
+        <p class="opinar__ayuda">Toca el botón, elige tus estrellas y cuéntanos cómo te fue. Se publica en Google con tu cuenta.</p>
+      </div>
+      <a id="opinionPublicar" class="boton boton--noche boton--grande" href="https://search.google.com/local/writereview?placeid=ChIJt2HysBo9qpERcP0okLgKdu0" target="_blank" rel="noopener">
+        Déjanos tu reseña
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg>
+      </a>
+    </div>
   </div>
 </section>
 

@@ -118,6 +118,13 @@
   .cabecera__reservar { display: inline-flex; }
   .cabecera__menu { display: none; }
 }
+/* Siete enlaces en una tablet echada: más juntos para que no se partan */
+@media (min-width: 1024px) and (max-width: 1099px) {
+  .cabecera__fila { gap: 0.9rem; padding-inline: 1.25rem; }
+  .cabecera__nav { gap: 0.8rem; }
+  .cabecera__nav a { font-size: 0.875rem; letter-spacing: 0.02em; white-space: nowrap; }
+  .cabecera__nombre { white-space: nowrap; }
+}
 
 /* ---------- Menú móvil: un cartel a pantalla completa ---------- */
 .menu-movil {

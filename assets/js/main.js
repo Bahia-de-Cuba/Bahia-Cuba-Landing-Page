@@ -340,7 +340,7 @@
 
     $$(".seccion .rotulo-seccion, .pie__rotulo").forEach(function (el) { el.dataset.revelar = "rotulo"; });
     $$(".seccion .foto-pegada").forEach(function (el) { el.dataset.revelar = "foto"; });
-    $$(".cartelera, .programa, .casa__lista, .muro, .instrumentos").forEach(function (el) {
+    $$(".cartelera, .programa, .casa__lista, .muro, .opiniones__lista, .instrumentos").forEach(function (el) {
       el.dataset.revelar = "lista";
       Array.prototype.forEach.call(el.children, function (h, i) { h.style.setProperty("--n", i); });
     });
