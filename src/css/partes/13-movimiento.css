@@ -10,7 +10,7 @@
     transform: translateY(0.22em);
   }
   to {
-    clip-path: inset(0 0 -0.2em 0);
+    clip-path: inset(-0.4em -0.2em -0.2em 0); /* deja sitio a tildes, sombra y gorro */
     transform: none;
   }
 }
