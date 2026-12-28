@@ -1,0 +1,93 @@
+/* --------------------------------------------------------------------------
+   14. GUÍA DE PLAYA TUQUILLO (/playa-tuquillo/)
+   Reutiliza rótulos, secciones, listas y acordeón de la portada.
+   -------------------------------------------------------------------------- */
+.guia-tras-amarillo { --antes: var(--amarillo); }
+.guia-tras-cal { --antes: var(--cal); }
+.guia-tras-noche2 { --antes: var(--noche-2); }
+
+.guia-portada {
+  overflow: hidden;
+  padding-top: calc(var(--alto-cabecera) + clamp(1.75rem, 5vh, 3.5rem));
+  padding-bottom: 0;
+}
+.guia-portada__rejilla {
+  display: grid;
+  gap: 2rem;
+}
+.guia-portada__rejilla > *,
+.guia-hotel > * { min-width: 0; }
+.guia-portada__hotel {
+  align-self: end;
+  width: 100%;
+  /* Funde la base y el borde derecho del recorte, como en la portada */
+  -webkit-mask-image: linear-gradient(to left, transparent 1%, #000 14%), linear-gradient(to bottom, #000 70%, transparent 98%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to left, transparent 1%, #000 14%), linear-gradient(to bottom, #000 70%, transparent 98%);
+  mask-composite: intersect;
+}
+.guia-migas {
+  margin-bottom: 1.25rem;
+  font-size: 0.9375rem;
+  color: var(--tinta-amarilla);
+}
+.guia-migas a { color: inherit; }
+
+.guia-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-top: 1.75rem;
+}
+
+.guia-lista { margin-top: clamp(2rem, 4vw, 3.5rem); }
+.guia-lista h3 {
+  margin: 0;
+  font-family: var(--font-rotulo);
+  font-weight: 800;
+  font-stretch: 72%;
+  font-size: clamp(1.375rem, 1.5vw + 0.8rem, 1.75rem);
+  line-height: 1.15;
+  color: var(--tinta);
+}
+.guia-lista p { margin: 0.4rem 0 0; max-width: 34rem; }
+.guia-lista--noche li { border-color: rgb(255 255 255 / 0.25); color: var(--niebla); }
+.guia-lista--noche h3 { color: #fff; }
+.guia-lista--noche .casa__icono { color: var(--amarillo); }
+.seccion--amarillo .guia-lista li { color: var(--tinta-amarilla); }
+.seccion--amarillo .guia-lista .casa__icono { color: var(--noche); }
+
+.guia-hotel { display: grid; gap: 3rem; }
+.guia-hotel .foto-pegada img { aspect-ratio: 4 / 5; }
+.guia-cuartos {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  max-width: 34rem;
+  list-style: none;
+  border-bottom: 2px solid var(--noche);
+}
+.guia-cuartos li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 2px solid var(--noche);
+  color: var(--tinta-2);
+}
+.guia-cuartos strong { color: var(--tinta); }
+
+.guia-enlace { margin-top: 1.5rem; }
+
+@media (min-width: 1024px) {
+  .guia-portada__rejilla {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+  .guia-portada__rejilla > div { padding-bottom: 5rem; }
+  .guia-hotel {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    gap: 5rem;
+    align-items: center;
+  }
+}

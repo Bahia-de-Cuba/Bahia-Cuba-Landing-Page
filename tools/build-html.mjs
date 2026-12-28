@@ -12,7 +12,7 @@
  * quedarse con el HTML nuevo y el CSS viejo, y ver la página rota. Con el hash,
  * un CSS distinto es una URL distinta y no se pueden desparejar.
  */
-import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync, statSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { join } from "node:path";
 
@@ -85,3 +85,83 @@ console.log(
   `${SALIDA} — ${rutas.length} fragmentos, ${html.split("\n").length} líneas, ` +
     `${(Buffer.byteLength(html) / 1024).toFixed(0)} KB`
 );
+
+/* ---------- Guía de Playa Tuquillo: /playa-tuquillo/ ----------
+   Usa la misma cabecera, menú, pie e iconos que la portada. Como vive en una
+   subcarpeta, los recursos van desde la raíz y las anclas apuntan a la portada. */
+const GUIA = "playa-tuquillo/index.html";
+const leer = (r) => readFileSync(r, "utf8").replace(/\r\n?/g, "\n").trim();
+const comun = (nombre) =>
+  leer(join(RAIZ, nombre))
+    .replaceAll('"assets/', '"/assets/')
+    .replace(/href="#(?!i-|contenido)([^"]+)"/g, 'href="/#$1"');
+const version = (asset) => html.match(new RegExp(`"(${asset.replaceAll(".", "\\.")}\\?v=[^"]+)"`))[1];
+const csp = html
+  .match(/<meta http-equiv="Content-Security-Policy"[^>]+>/)[0]
+  .replace(/ 'sha256-[^']+'/g, "");
+const iconos = [...html.matchAll(/<link rel="(?:icon|apple-touch-icon)"[^>]*>/g)]
+  .map((m) => m[0].replace(/href="\/?(?!https?:)/, 'href="/'))
+  .join("\n");
+const URL_GUIA = "https://hotelbahiadecuba.com/playa-tuquillo/";
+const TITULO = "Playa Tuquillo, Huarmey: cómo llegar y dónde hospedarte";
+const RESUMEN =
+  "Guía de Playa Tuquillo en Huarmey: La Pocita, Maracaná y otras playas, cómo llegar desde Lima en auto o bus, cuándo ir y dónde hospedarte cerca del mar.";
+const datos = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage", "@id": URL_GUIA, url: URL_GUIA, name: TITULO, description: RESUMEN, inLanguage: "es-PE",
+      about: { "@type": "Beach", name: "Playa Tuquillo", address: { "@type": "PostalAddress", addressLocality: "Huarmey", addressRegion: "Áncash", addressCountry: "PE" } },
+      publisher: { "@id": "https://hotelbahiadecuba.com/#hotel" },
+    },
+    {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Hotel Bahía de Cuba", item: "https://hotelbahiadecuba.com/" },
+        { "@type": "ListItem", position: 2, name: "Playa Tuquillo", item: URL_GUIA },
+      ],
+    },
+  ],
+};
+const guia = `<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+${csp}
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>${TITULO}</title>
+<meta name="description" content="${RESUMEN}">
+<meta name="theme-color" content="#10162B">
+<link rel="canonical" href="${URL_GUIA}">
+${iconos}
+<meta property="og:type" content="article">
+<meta property="og:locale" content="es_PE">
+<meta property="og:site_name" content="Hotel Bahía de Cuba">
+<meta property="og:title" content="${TITULO}">
+<meta property="og:description" content="${RESUMEN}">
+<meta property="og:url" content="${URL_GUIA}">
+<meta property="og:image" content="https://hotelbahiadecuba.com/assets/img/og.jpg">
+<link rel="stylesheet" href="/${version("assets/css/styles.css")}">
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/anybody-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin.woff2" crossorigin>
+<script type="application/ld+json">${JSON.stringify(datos)}</script>
+<script src="/${version("assets/js/main.js")}" defer></script>
+</head>
+<body>
+${[
+  comun("02-generado/sprite-iconos.html"),
+  comun("03-secciones/00-accesibilidad.html"),
+  comun("03-secciones/03-header.html"),
+  comun("03-secciones/04-menu-movil.html"),
+  leer("src/paginas/playa-tuquillo.html"),
+  comun("03-secciones/15-pie.html"),
+  // Sin precio: las tarifas en vivo solo se cargan en la portada
+  comun("03-secciones/16-acciones-flotantes.html").replace(/ <span class="boton__precio">.*?<\/span><\/span>/, ""),
+].join("\n\n")}
+</body>
+</html>
+`;
+mkdirSync("playa-tuquillo", { recursive: true });
+writeFileSync(GUIA, guia, "utf8");
+console.log(`${GUIA} — ${(Buffer.byteLength(guia) / 1024).toFixed(0)} KB`);
