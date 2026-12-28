@@ -18,9 +18,8 @@ PLAN = {
     "hab-individual":    ((1400, 1400), 78),
     "hotel-recorte":     ((1400, 1400), 82),
     "hab-matrimonial":   ((1400, 1400), 78),
-    # El estampado de la colcha tiene mucho detalle fino y comprime peor que
-    # el resto: a calidad 78 pesaba 175 KB frente a los ~105 KB de las demas.
-    "hab-doble":         ((1200, 1200), 68),
+    # Foto real de la doble (dic 2026). La anterior sigue en originals/hab-doble.jpg.
+    "hab-doble-2":       ((1200, 1200), 74),
     "hab-triple":        ((1400, 1400), 78),
     "hab-familiar":      ((1200, 1200), 70),
     "fachada":           ((1200, 1400), 78),
@@ -38,16 +37,13 @@ PLAN = {
 CROP = {
     # quita cielo de mas para que el letrero del hotel gane presencia
     "fachada": (0.0, 0.17, 1.0, 1.0),
-    # la foto viene en vertical de movil (9:16) y el resto del catalogo es 3:4.
-    # Se recorta techo, que no aporta nada, y quedan las dos camas.
-    "hab-doble": (0.0, 0.25, 1.0, 1.0),
 }
 
 # imagenes con canal alfa: se guardan en WebP con transparencia (PNG de origen)
 CON_ALFA = {"hotel-recorte"}
 
 # imagenes que ademas necesitan una variante chica para moviles
-SMALL = {"hab-individual", "hab-matrimonial", "hab-doble", "hab-triple",
+SMALL = {"hab-individual", "hab-matrimonial", "hab-doble-2", "hab-triple",
          "hab-familiar", "terraza-parrilla", "terraza-billar", "fachada",
          "hotel-recorte"}
 
